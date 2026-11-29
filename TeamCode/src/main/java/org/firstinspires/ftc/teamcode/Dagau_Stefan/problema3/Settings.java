@@ -10,8 +10,8 @@ public class Settings {
 
     public static final double MIN_INTENSITY_BLUE = 190;
     public static final double MAX_INTENSITY_BLUE = 245;
-    public static final double MIN_SATURATION = 65;
-    public static final double MIN_VALUE = 60;
+    public static final double MIN_SATURATION = 0.6;
+    public static final double MIN_VALUE = 0.5;
 
     //color types
     public enum DetectedColors {
