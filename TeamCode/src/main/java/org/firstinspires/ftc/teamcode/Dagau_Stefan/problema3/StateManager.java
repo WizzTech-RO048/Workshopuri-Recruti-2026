@@ -35,7 +35,14 @@ public class StateManager {
     public void init(HardwareMap hwmap) {
         Components.init(hwmap);
     }
+
     public void checkIfNeededSorting() {
+
+        if (state == States.SORTING) {
+            debounceTimer.reset();
+            return;
+        }
+
         NormalizedRGBA rawcolor = Components.getNormRGBA();
         newColor = Components.classifyColor(rawcolor);
 
@@ -43,8 +50,14 @@ public class StateManager {
             state = States.DETECTING;
         }
 
-        if (newColor != previousColor || state == States.SORTING) {
+        if (newColor != previousColor) {
             previousColor = newColor;
+            debounceTimer.reset();
+        }
+
+        //if its been unknown for a period of time, set the state as neutral.
+        if (debounceTimer.seconds() >= Settings.DEBOUNCE_SECONDS && newColor == Settings.DetectedColors.UNKNOWN) {
+            state = States.NEUTRAL;
             debounceTimer.reset();
         }
 
