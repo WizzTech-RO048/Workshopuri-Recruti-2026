@@ -17,10 +17,12 @@ public class Main extends OpMode {
 
     @Override
     public void loop() {
-        stateManager.checkIfNeededSorting();
+        //its reversed here, reseting must always be last so it can overwrite any state
+        stateManager.checkIfObjectPresent();
         stateManager.checkIfReseting(gamepad1.a);
         stateManager.startAction();
 
+        //telemetry stuff
         NormalizedRGBA colors = Components.getNormRGBA();
         float nR = colors.red/colors.alpha;
         float nG = colors.green/colors.alpha;

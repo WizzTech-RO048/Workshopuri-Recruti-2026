@@ -8,10 +8,12 @@ public class Settings {
     public static final double MAX_INTENSITY_RED = 350;
     public static final double MIN_INTENSITY_RED = 10;
 
+    //color thresholds
     public static final double MIN_INTENSITY_BLUE = 190;
     public static final double MAX_INTENSITY_BLUE = 245;
     public static final double MIN_SATURATION = 0.6;
     public static final double MIN_VALUE = 0.5;
+    public static final double DOMINANT_MARGIN = 0.55;
 
     //color types
     public enum DetectedColors {
@@ -27,4 +29,8 @@ public class Settings {
     //time
     public static final double DEBOUNCE_SECONDS = 0.5;
     public static final double SORT_HOLD_SECONDS = 1;
+    public static final double OBJECT_REMOVED_VERIFICATION = 0.5;
+
+    //retries
+    public static final int TRIES = 3;
 }
