@@ -45,8 +45,8 @@ public class StateManager {
 
     public void checkIfObjectPresent() {
 
-        //reset the timer until its NEUTRAL or DETECTING
-        if (state == States.SORTING || state == States.CHECKING_IF_OBJECT_PRESENT) {
+        //reset the timer until its NEUTRAL
+        if (state != States.NEUTRAL) {
             return;
         }
 
@@ -98,7 +98,6 @@ public class StateManager {
                 //start sorting, after a period of time change to CHECKING_IF_OBJECT_PRESENT state
                 if (sortingTimer.seconds() >= Settings.SORT_HOLD_SECONDS) {
                     state = States.CHECKING_IF_OBJECT_PRESENT;
-                    addColorObject(confirmedColor);
                     Components.changeServoPos(Settings.DetectedColors.UNKNOWN);
                     objectRemovedTimer.reset();
                 }
@@ -124,6 +123,9 @@ public class StateManager {
 
                     if (objectRemovedTimer.seconds() >= Settings.OBJECT_REMOVED_VERIFICATION) {
                         state = States.NEUTRAL;
+                        addColorObject(confirmedColor);
+                        confirmedColor = Settings.DetectedColors.UNKNOWN;
+                        newColor = Settings.DetectedColors.UNKNOWN;
                         tries = 0;
                     }
                 } else {
